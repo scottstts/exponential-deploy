@@ -32,18 +32,24 @@
     <!-- the page's ground before anything else paints; the stylesheet is linked here, not imported from the code,
          so the first paint is already styled rather than waiting for the whole module graph to download -->
     <style>html,body{background:#050302;margin:0}</style>
-    <script type="module" crossorigin src="/assets/index-GLBURumo.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DfP4VplK.css">
+    <script type="module" crossorigin src="/assets/index-CrtfeWtI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-SrmDEjKt.css">
   </head>
   <body>
     <canvas id="view" tabindex="0"></canvas>
-    <div id="brand"><img src="/logo.png" alt="" width="30" height="30" /><span>EXPONENTIAL</span></div>
+    <div id="brand" class="wordmark"><img src="/logo.png" alt="" width="30" height="30" /><span>XPONENTIAL</span></div>
     <div id="fps">-- FPS</div>
     <div id="touch-controls" hidden>
       <div id="touch-joy" role="group" aria-label="Move">
         <span class="ticks" aria-hidden="true"></span>
         <div id="touch-joy-knob"></div>
       </div>
+      <button id="touch-view" type="button" aria-label="Outside view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-24 12 12)" />
+          <circle cx="12" cy="12" r="2.2" />
+        </svg>
+      </button>
       <button id="touch-run" type="button" aria-label="Sprint" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 6l5 6-5 6M13 6l5 6-5 6" />
@@ -56,15 +62,27 @@
       </button>
     </div>
     <div id="veil">
-      <img src="/logo.png" alt="" width="84" height="84" />
-      <h1>EXPONENTIAL</h1>
-      <div class="bar"><s id="bar"></s></div>
-      <p id="hint">STARTING</p>
+      <div class="veil-ui">
+        <h1 class="wordmark" aria-label="Exponential"><img src="/logo.png" alt="" width="64" height="64" /><span aria-hidden="true">XPONENTIAL</span></h1>
+        <div class="meter">
+          <div class="track"><s id="bar"></s></div>
+          <div class="readout"><p id="hint">STARTING</p><span id="pct">0%</span></div>
+        </div>
+      </div>
     </div>
     <div id="pause" hidden>
-      <p class="label">PAUSED</p>
-      <button id="resume" type="button">Resume</button>
-      <p id="pause-hint" aria-live="polite"></p>
+      <div class="pause-ui">
+        <p class="wordmark" aria-label="Exponential"><img src="/logo.png" alt="" width="40" height="40" /><span aria-hidden="true">XPONENTIAL</span></p>
+        <p class="label">Paused</p>
+        <button id="resume" type="button">Resume</button>
+        <p id="pause-hint" aria-live="polite"></p>
+        <ul class="keys">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</li>
+          <li><kbd>Shift</kbd> Run</li>
+          <li><kbd>Space</kbd> Jump</li>
+          <li><kbd>R</kbd> Outside view</li>
+        </ul>
+      </div>
     </div>
     <div id="fault" hidden>
       <h2>The ship could not start</h2>
