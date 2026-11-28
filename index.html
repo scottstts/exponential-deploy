@@ -32,8 +32,8 @@
     <!-- the page's ground before anything else paints; the stylesheet is linked here, not imported from the code,
          so the first paint is already styled rather than waiting for the whole module graph to download -->
     <style>html,body{background:#050302;margin:0}</style>
-    <script type="module" crossorigin src="/assets/index-CnZJC_F9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CX_xHkjt.css">
+    <script type="module" crossorigin src="/assets/index-BfnS-AM9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DJjkWXaR.css">
   </head>
   <body>
     <canvas id="view" tabindex="0"></canvas>
@@ -61,6 +61,15 @@
         </svg>
       </button>
     </div>
+    <div id="interact" hidden aria-live="polite">
+      <div class="keys-row"><kbd data-key="primary">E</kbd><span id="interact-action"></span></div>
+      <div class="keys-row choice" id="interact-choice-row"><kbd data-key="prev">←</kbd><span id="interact-choice"></span><kbd data-key="next">→</kbd></div>
+      <div class="touch-row">
+        <button id="interact-touch-prev" type="button" aria-label="Previous record"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg></button>
+        <button id="interact-touch-power" type="button" aria-label="Turn on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v7" /><path d="M7.6 7.4a6.2 6.2 0 1 0 8.8 0" /></svg></button>
+        <button id="interact-touch-next" type="button" aria-label="Next record"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg></button>
+      </div>
+    </div>
     <div id="veil">
       <div class="veil-ui">
         <h1 class="wordmark" aria-label="Exponential"><img src="/logo.png" alt="" width="64" height="64" /><span aria-hidden="true">XPONENTIAL</span></h1>
@@ -81,6 +90,7 @@
           <li><kbd>Shift</kbd> Run</li>
           <li><kbd>Space</kbd> Jump</li>
           <li><kbd>R</kbd> Outside view</li>
+          <li><kbd>E</kbd> Use</li>
         </ul>
       </div>
     </div>
