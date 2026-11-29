@@ -2,18 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exponential</title>
     <meta name="description" content="Explore a complete, photorealistic spaceship from the inside out in first-person 3D. Built with WebGPU, physically based lighting, and spatial acoustics." />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050302" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="canonical" href="https://exponential.scottsun.io" />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Exponential" />
     <meta property="og:url" content="https://exponential.scottsun.io" />
@@ -32,43 +28,16 @@
     <!-- the page's ground before anything else paints; the stylesheet is linked here, not imported from the code,
          so the first paint is already styled rather than waiting for the whole module graph to download -->
     <style>html,body{background:#050302;margin:0}</style>
-    <script type="module" crossorigin src="/assets/index-9xYcXHvG.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DJjkWXaR.css">
+    <script type="module" crossorigin src="/assets/index-CMjafaoV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CKp4prew.css">
   </head>
   <body>
     <canvas id="view" tabindex="0"></canvas>
     <div id="brand" class="wordmark"><img src="/logo.png" alt="" width="30" height="30" /><span>XPONENTIAL</span></div>
     <div id="fps">-- FPS</div>
-    <div id="touch-controls" hidden>
-      <div id="touch-joy" role="group" aria-label="Move">
-        <span class="ticks" aria-hidden="true"></span>
-        <div id="touch-joy-knob"></div>
-      </div>
-      <button id="touch-view" type="button" aria-label="Outside view" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-24 12 12)" />
-          <circle cx="12" cy="12" r="2.2" />
-        </svg>
-      </button>
-      <button id="touch-run" type="button" aria-label="Sprint" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7 6l5 6-5 6M13 6l5 6-5 6" />
-        </svg>
-      </button>
-      <button id="touch-jump" type="button" aria-label="Jump">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 14l6-6 6 6" />
-        </svg>
-      </button>
-    </div>
     <div id="interact" hidden aria-live="polite">
       <div class="keys-row"><kbd data-key="primary">E</kbd><span id="interact-action"></span></div>
       <div class="keys-row choice" id="interact-choice-row"><kbd data-key="prev">←</kbd><span id="interact-choice"></span><kbd data-key="next">→</kbd></div>
-      <div class="touch-row">
-        <button id="interact-touch-prev" type="button" aria-label="Previous record"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg></button>
-        <button id="interact-touch-power" type="button" aria-label="Turn on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v7" /><path d="M7.6 7.4a6.2 6.2 0 1 0 8.8 0" /></svg></button>
-        <button id="interact-touch-next" type="button" aria-label="Next record"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg></button>
-      </div>
     </div>
     <div id="veil">
       <div class="veil-ui">
@@ -77,6 +46,7 @@
           <div class="track"><s id="bar"></s></div>
           <div class="readout"><p id="hint">STARTING</p><span id="pct">0%</span></div>
         </div>
+        <p id="desktop-only" hidden>Teleportation failed. Visit the experience from desktop, Chromium browsers recommended.</p>
       </div>
     </div>
     <div id="pause" hidden>
